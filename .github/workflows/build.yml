@@ -1,0 +1,29 @@
+name: "Maven Build"
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "repackaged2"
+
+jobs:
+  build:
+    name: "Build"
+    runs-on: "ubuntu-latest"
+    strategy:
+      matrix:
+        java-version:
+          - 8
+          - 17
+    steps:
+      - uses: "actions/checkout@v4"
+
+      - name: "Setup JDK ${{ matrix.java-version }}"
+        uses: "actions/setup-java@v4"
+        with:
+          java-version: "${{ matrix.java-version }}"
+          distribution: "temurin"
+
+      - name: "Maven Build"
+        shell: "bash"
+        run: "./mvnw -B --fail-fast clean verify"
