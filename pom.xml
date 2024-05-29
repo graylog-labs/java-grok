@@ -3,7 +3,7 @@
 
 	<groupId>org.graylog2.repackaged</groupId>
 	<artifactId>grok</artifactId>
-	<version>0.1.9-graylog-4-SNAPSHOT</version>
+	<version>0.1.9-graylog-3</version>
 	<packaging>jar</packaging>
 	<name>Grok</name>
 	<description>Simple API that allows you to easily parse logs and other files</description>
@@ -32,7 +32,7 @@
 		<connection>scm:git:git@github.com:graylog-labs/java-grok.git</connection>
 		<developerConnection>scm:git:git@github.com:graylog-labs/java-grok.git</developerConnection>
 		<url>https://github.com/graylog-labs/java-grok</url>
-	  <tag>HEAD</tag>
+	  <tag>grok-0.1.9-graylog-3</tag>
   </scm>
 
 	<distributionManagement>
