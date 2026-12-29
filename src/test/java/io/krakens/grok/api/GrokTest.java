@@ -27,6 +27,7 @@ import io.krakens.grok.api.exception.GrokException;
 import com.google.code.regexp.Matcher;
 import com.google.code.regexp.Pattern;
 
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.io.Resources;
 import org.assertj.core.api.Assertions;
@@ -705,5 +706,22 @@ public class GrokTest {
     assertEquals("10.0.1.34", match2.get("destination_ip"));
     assertTrue("Should have \"packets\" field", match2.containsKey("packets"));
     assertEquals(1234567L, match2.get("packets"));
+  }
+
+  @Test
+  public void testInlineDefinition() {
+    final Grok grok = compiler.compile("%{DIGITS=[0-9]+}");
+
+    assertEquals(ImmutableMap.of("DIGITS=[0-9]+", "1234"), grok.match("abc 1234").capture());
+  }
+
+  @Test(timeout = 5000)
+  public void testUnclosedInlineDefinitionFailsFast() {
+    try {
+      compiler.compile("%{A=" + Strings.repeat("a", 30));
+      fail("should fail on an unclosed inline definition");
+    } catch (IllegalArgumentException e) {
+      // expected
+    }
   }
 }
