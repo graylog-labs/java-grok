@@ -25,12 +25,7 @@ public class GrokUtils {
           + "(?<pattern>[A-z0-9]+)"
           + "(?::(?<subname>[A-z0-9_:;,\\-\\/\\s\\.']+))?"
           + ")"
-          + "(?:=(?<definition>"
-          + "(?:"
-          + "(?:[^{}]+|\\.+)+"
-          + ")+"
-          + ")"
-          + ")?"
+          + "(?:=(?<definition>[^{}]+))?"
           + "\\}");
 
   public static final Pattern NAMED_REGEX = Pattern
